@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une lettre pour Imene ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;
+display:flex;align-items:center;justify-content:center;
+background:#cf8299;color:#641b35;
+font-family:Georgia,serif;padding:20px;text-align:center
+}
+main{width:100%;max-width:480px}
+h1{font-size:38px;font-weight:normal}
+.envelope{
+position:relative;width:100%;height:260px;
+margin:35px auto;cursor:pointer;
+background:#801b39;box-shadow:0 15px 30px #641b3544;
+border-radius:5px
+}
+.flap{
+position:absolute;top:0;left:0;width:100%;height:70%;
+background:#a63854;clip-path:polygon(0 0,100% 0,50% 100%);
+transform-origin:top;transition:transform .8s;z-index:4
+}
+.seal{
+position:absolute;z-index:5;top:48%;left:50%;
+transform:translate(-50%,-50%);
+width:85px;height:85px;border-radius:50%;
+background:radial-gradient(circle,#ffe9a4,#b77a22);
+border:5px ridge #e7bd62;
+display:grid;place-items:center;font-size:35px
+}
+.paper{
+position:absolute;bottom:10px;left:5%;width:90%;
+height:220px;background:#fff6ed;padding:20px;
+transition:transform 1s;overflow:hidden;z-index:2
+}
+.paper p{line-height:1.6;font-size:15px}
+.envelope:after{
+content:"";position:absolute;inset:0;
+background:#9e2948;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+z-index:3
+}
+.open .flap{transform:rotateX(180deg)}
+.open .seal{display:none}
+.open .paper{transform:translateY(-140px);z-index:6}
+.message{
+display:none;background:#fff6ed;padding:25px;
+border-radius:8px;line-height:1.8;
+box-shadow:0 10px 25px #641b3533
+}
+.show .message{display:block}
+button{
+border:0;border-radius:25px;padding:12px 22px;
+background:#fff1f5;color:#76213b;font-size:16px
+}
+</style>
+</head>
+<body>
+<main>
+<p>Une petite surprise rien que pour toi ❤️</p>
+<h1>Pour Imene 💌</h1>
+
+<div class="envelope" id="env" onclick="openLetter()">
+<div class="paper">
+<strong>Ma chère Imene ❤️</strong>
+<p>Tu es une personne vraiment spéciale...</p>
+</div>
+<div class="flap"></div>
+<div class="seal">♥</div>
+</div>
+
+<p id="hint">Clique sur le sceau pour ouvrir ta lettre</p>
+
+<div class="message" id="msg">
+<h2>Ma chère Imene ❤️</h2>
+Je voulais simplement te dire à quel point tu es spéciale à mes yeux.
+
+Ton sourire, ta douceur et ta présence rendent mes journées plus belles.
+
+Je ne trouve pas toujours les mots parfaits pour exprimer ce que je ressens, mais sache que tu occupes une place précieuse dans mon cœur.
+
+J'espère pouvoir te donner autant de bonheur que tu m'en apportes.
+
+Cette petite lettre est une façon de te rappeler que tu comptes énormément pour moi. ❤️
+
+<p><i>Avec toute mon affection... 💕</i></p>
+</div>
+</main>
+
+<script>
+function openLetter(){
+document.getElementById('env').classList.toggle('open');
+document.getElementById('msg').classList.toggle('show');
+document.getElementById('hint').textContent='Une pensée pour toi, Imene ❤️';
+}
+</script>
+</body>
+</html>
